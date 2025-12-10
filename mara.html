@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mundo Fórmula 1</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial;
+        background-image: url("car8.jpg");
+        background-size: cover;
+        background-attachment: fixed;
+        color: #fff;
+        text-shadow: 1px 1px 3px #000;
+    }
+
+    .contenedor {
+        width: 85%;
+        margin: auto;
+        background: rgba(0,0,0,0.55);
+        padding: 20px;
+    }
+
+    .texto-mov {
+        display: inline-block;
+        animation: moverTexto 3s infinite alternate;
+    }
+
+    @keyframes moverTexto {
+        from { transform: translateX(0); }
+        to { transform: translateX(40px); }
+    }
+
+    .imagen-mov {
+        width: 280px;
+        animation: moverImg 3s infinite alternate;
+        border-radius: 10px;
+        display: block;
+        margin: 20px auto;
+    }
+
+    @keyframes moverImg {
+        from { transform: translateY(0); }
+        to { transform: translateY(25px); }
+    }
+
+    form {
+        background: rgba(255,255,255,0.15);
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+
+    /* Carrusel */
+    .carrusel {
+        position: relative;
+        max-width: 700px;
+        margin: 30px auto;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    .carrusel img {
+        width: 100%;
+        display: none;
+    }
+
+    .carrusel img.active {
+        display: block;
+    }
+
+    .carrusel .boton {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background-color: rgba(0,0,0,0.5);
+        border: none;
+        color: #fff;
+        font-size: 24px;
+        padding: 10px;
+        cursor: pointer;
+        border-radius: 50%;
+    }
+
+    .carrusel .prev {
+        left: 10px;
+    }
+
+    .carrusel .next {
+        right: 10px;
+    }
+</style>
+
+<script>
+// Lista desplegable
+function abrirF1(value) {
+    if(value !== "") {
+        window.open(value, "_blank");
+    }
+}
+
+// Carrusel
+let indice = 0;
+function mostrarImagen(n) {
+    const imgs = document.querySelectorAll('.carrusel img');
+    imgs.forEach(img => img.classList.remove('active'));
+    if (n < 0) indice = imgs.length - 1;
+    else if (n >= imgs.length) indice = 0;
+    else indice = n;
+    imgs[indice].classList.add('active');
+}
+
+function siguiente() {
+    mostrarImagen(indice + 1);
+}
+
+function anterior() {
+    mostrarImagen(indice - 1);
+}
+
+// Auto slideshow
+function slideshow() {
+    siguiente();
+    setTimeout(slideshow, 3000); // Cambia imagen cada 3 segundos
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    mostrarImagen(indice);
+    slideshow();
+});
+</script>
+
+</head>
+
+<body>
+<div class="contenedor">
+
+<h1 style="text-align:center;">🏎️ Mundo Fórmula 1 🏁</h1>
+
+<h3 class="texto-mov">🔥 Bienvenidos al universo de la velocidad extrema 🔥</h3>
+
+<p>
+La Fórmula 1 es la máxima categoría del automovilismo, donde equipos y pilotos<br>
+compiten al límite de la ingeniería moderna...
+</p>
+
+<!-- Imagen en movimiento -->
+<img class="imagen-mov" 
+src="car5.jpg" 
+alt="Auto de Fórmula 1 en movimiento">
+
+<p>
+Las escuderías de F1 invierten millones en investigación y tecnología...
+</p>
+
+<!-- Video sobre F1 -->
+<video width="640" height="360" controls autoplay muted>
+  <source src="ce8ff5f2-3767-4bb7-a87b-d09d1224dafe.mp4" type="video/mp4">
+  Tu navegador no soporta la etiqueta de video.
+</video>
+
+<p>
+El campeonato mundial lleva a los pilotos a recorrer circuitos icónicos...
+</p>
+
+<hr>
+
+<h2>Datos del visitante</h2>
+<form>
+    <label>Nombre:</label><br>
+    <input type="text" required><br><br>
+
+    <label>Teléfono:</label><br>
+    <input type="tel" required><br><br>
+
+    <label>Correo:</label><br>
+    <input type="email" required><br><br>
+
+    <button type="submit">Enviar</button>
+</form>
+
+<h2>Algo de tu interés</h2>
+<form>
+    <label>Selecciona tu piloto o escudería favorita:</label><br>
+    <select onchange="abrirF1(this.value)">
+        <option value="">-- Selecciona una opción --</option>
+        <option value="https://www.google.com/search?q=Max+Verstappen+F1">Max Verstappen</option>
+        <option value="https://www.google.com/search?q=Lewis+Hamilton+F1">Lewis Hamilton</option>
+        <option value="https://www.google.com/search?q=Ferrari+F1">Ferrari</option>
+        <option value="https://www.google.com/search?q=Red+Bull+Racing+F1">Red Bull Racing</option>
+        <option value="https://www.google.com/search?q=McLaren+F1">McLaren</option>
+    </select>
+</form>
+
+<h2>Comentarios o sugerencias</h2>
+<form action="mailto:marelycruzap@gmail.com" method="POST" enctype="text/plain">
+    <label>Escribe tu comentario:</label><br>
+    <textarea name="comentario" rows="5"></textarea><br><br>
+    <button type="submit">Enviar Comentario</button>
+</form>
+
+<hr>
+
+<h2>Galería F1 </h2>
+<div class="carrusel">
+    <button class="boton prev" onclick="anterior()">&#10094;</button>
+    <img src="car.jpg" alt="F1 1">
+    <img src="car2.jpg" alt="F1 2">
+    <img src="car3.jpg" alt="F1 3">
+    <img src="car4.jpg" alt="F1 4">
+    <img src="car6.jpg" alt="F1 5">
+    <img src="car7.jpg" alt="F1 6">
+    <button class="boton next" onclick="siguiente()">&#10095;</button>
+</div>
+
+</div>
+</body>
+</html>
